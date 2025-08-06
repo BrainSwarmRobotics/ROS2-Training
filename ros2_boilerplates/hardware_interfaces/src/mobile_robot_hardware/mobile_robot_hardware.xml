@@ -1,0 +1,9 @@
+<library path="mobile_robot_hardware">
+  <class name="mobile_robot_hardware/MobileRobotHardware"
+         type="mobile_robot_hardware::MobileRobotHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      The ROBOTIS Dynamixel system interface.
+    </description>
+  </class>
+</library>
