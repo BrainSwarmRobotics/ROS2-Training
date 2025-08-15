@@ -11,7 +11,7 @@ def generate_launch_description():
         [
             FindPackageShare('sample_description'),
             'config',
-            'sample_robot_controllers.yaml',
+            'sample_humanoid_robot_controllers.yaml',
         ]
     )
 
@@ -27,7 +27,7 @@ def generate_launch_description():
         package='controller_manager',
         executable='spawner',
         arguments=[
-            'diff_controller',
+            'arm_controller',
             '--param-file',
             robot_controllers,
             ],

@@ -33,7 +33,7 @@ def generate_launch_description():
       description='The name for the robot')
 
 
-    urdf_file_path = 'urdf/sample_mobile_robot.urdf.xacro'
+    urdf_file_path = 'urdf/sample_humanoid_robot.urdf.xacro'
     default_urdf_model_path = os.path.join(pkg_share_gazebo, urdf_file_path)
 
     doc = xacro.parse(open(default_urdf_model_path))
@@ -58,7 +58,7 @@ def generate_launch_description():
         '-allow_renaming', 'true',
         '-x', '0.663025',
         '-y', '-0.449473',
-        '-z', '0.045598',
+        '-z', '1.045598',
         '-R', '0',
         '-P', '0',
         '-Y', '-3.14',
