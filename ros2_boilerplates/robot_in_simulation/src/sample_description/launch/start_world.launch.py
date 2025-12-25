@@ -36,14 +36,14 @@ def generate_launch_description():
     workspace_src_path = os.path.abspath(os.path.join(bras_robot_description_path, "../../../sample_description/share"))
 
 
-    os.environ["IGN_GAZEBO_RESOURCE_PATH"] = f"{models_path}:{workspace_src_path}"
-    print (os.environ["IGN_GAZEBO_RESOURCE_PATH"])
+    os.environ["GZ_SIM_RESOURCE_PATH"] = f"{models_path}:{workspace_src_path}"
+    print (os.environ["GZ_SIM_RESOURCE_PATH"])
 
 
     world_file = os.path.join(
         get_package_share_directory('sample_description'),
         'worlds',
-        'turtlebot3_world.sdf'
+        'cafe_world.sdf'
     )
 
 
@@ -57,18 +57,18 @@ def generate_launch_description():
         output='screen'
     )
 
-    bridge = Node(
+    clock_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
         name="camera_node",
-        arguments=['/camera@sensor_msgs/msg/Image@ignition.msgs.Image'],
+        arguments=['/clock@rosgraph_msgs/msg/Clock@ignition.msgs.Clock'],
     )
 
     ign_gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource([os.path.join(
-            get_package_share_directory('ros_ign_gazebo'),
+            get_package_share_directory('ros_gz_sim'),
             'launch',
-            'ign_gazebo.launch.py'
+            'gz_sim.launch.py'
         )]),
         launch_arguments={
                 'ign_args': f' -r -v 4 {world_file} '
@@ -90,7 +90,7 @@ def generate_launch_description():
 
     return launch.LaunchDescription([
         ign_gazebo,
-        bridge,
+        clock_bridge,
         start_gazebo_ros_bridge_cmd
     ])
 
